@@ -1,0 +1,10 @@
+{
+  "name": "PRIXICE",
+  "description": "F1 Prediction Markets on Stacks",
+  "icon": "https://cdn.jsdelivr.net/gh/prixice/prixice-f1@main/public/favicon.svg",
+  "scope": "prixice.f1",
+  "redirect_uri": {
+    "app": ["http://localhost:3000", "http://localhost:5173"],
+    "production": ["https://prixice.f1"]
+  }
+}
