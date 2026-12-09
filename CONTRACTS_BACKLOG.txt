@@ -1,0 +1,151 @@
+CONTRACTS BACKLOG - PRIXICE F1 Prediction Market
+=================================================
+Created: 2026-09-04
+Status: Compilation Issues Need Resolution
+
+ISSUES TO FIX
+-------------
+
+1. ERC1155.sol - Type Mismatches
+   File: contracts/src/interfaces/ERC1155.sol
+   Lines: 32, 37, 56, 86
+   Problem: 
+   - _operatorApproved mapping uses wrong types
+   - bytes("") should be new bytes(0)
+   
+2. LMSR.sol - Empty Bytes Literal
+   File: contracts/src/amm/LMSR.sol  
+   Line: 170
+   Problem: _mint(trader, outcomeId, shares, "") - empty bytes literal
+   Fix: Use new bytes(0) or bytes("") with proper type
+
+3. DeltaMarket.sol - String Array Syntax
+   File: contracts/src/markets/DeltaMarket.sol
+   Line: 33
+   Problem: ["FASTER", "SLOWER"] - literal array not valid in constructor
+   Fix: Use new string[](2) with manual assignment
+
+4. EnhancedMarketState.sol - Missing owner() Function
+   File: contracts/src/markets/EnhancedMarketState.sol
+   Line: 49
+   Problem: Calling owner() but it's a public variable "owner"
+   Fix: Use "owner" directly or add getter function
+
+5. LMSR.t.sol - Foundry Dependency
+   File: contracts/test/LMSR.t.sol (moved to forge-test/)
+   Problem: Uses forge-std/Test.sol which isn't compatible with Hardhat
+   Fix: Convert to Hardhat/Waffle tests or use Foundry separately
+
+CONTRACT DECISIONS NEEDED
+-------------------------
+
+BATCH MARKET CREATION (LapGridFactory.sol)
+- Current: Creates N-1 markets in one transaction
+- Question: Does UX need atomic creation or can markets be created individually?
+- Alternative: Deploy DeltaMarket directly via script
+
+POSITION AGGREGATION (PositionAggregator.sol)  
+- Current: Aggregates positions across all lap markets
+- Question: Does UX need cross-market aggregation or can users query per-market?
+- Alternative: Client-side aggregation from individual market calls
+
+CLAIMS LIFECYCLE (EnhancedMarketState.sol)
+- Current: ACTIVE → RESOLVED → CLAIMABLE → PAUSED
+- Question: Is 3-state flow necessary or simplify to RESOLVED → CLAIMABLE?
+- Alternative: Claims unlocked after fixed block delay from resolution
+
+MARKET STATE MANAGEMENT
+- Question: Who should be resolver? 
+- Options: 
+  1. Contract owner (simple)
+  2. Dedicated OracleAdapter (decoupled)
+  3. Multi-sig (governance)
+
+UI-FIRST CONTRACT SIMPLIFICATIONS
+----------------------------------
+
+If going UI-first, consider simplifying:
+
+1. Remove PositionAggregator - query markets individually
+2. Remove EnhancedMarketState - claims immediately after resolution
+3. Remove LapGridFactory - deploy markets directly
+4. Simplified DeltaMarket:
+   - Direct owner-based resolution (no complex state machine)
+   - No verification delay
+   - Immediate claims after resolution
+
+FRONTEND COMPONENTS TO BUILD
+-----------------------------
+
+Based on Dappfeatures.md:
+
+1. DeltaGrid.tsx - N-1 markets visualization
+   Inputs: raceId, totalLaps
+   Outputs: Grid of 0→1, 1→2, 2→3, etc. markets
+
+2. MarketCard.tsx - Individual market view
+   Inputs: market address
+   Outputs: Current prices, buy/sell UI
+
+3. Portfolio.tsx - User positions
+   Inputs: wallet address
+   Outputs: Position across all markets
+
+4. useMarkets.ts - React hook for market data
+
+5. useTrading.ts - React hook for buy/sell/claim
+
+DEPENDENCIES TO INSTALL
+-----------------------
+
+contracts/package.json needs:
+- "@prb/math": "^4.0.0" (upgrade from v3.3.1)
+- "@openzeppelin/contracts": (for reference, then reimplement locally)
+
+COMPILATION CHECKLIST
+---------------------
+
+[ ] Fix ERC1155.sol type issues
+[ ] Fix LMSR.sol empty bytes
+[ ] Fix DeltaMarket.sol array syntax  
+[ ] Fix EnhancedMarketState.sol owner access
+[ ] Add @prb/math v4 dependency
+[ ] Verify Market.sol inherits correctly
+[ ] Compile all contracts: npx hardhat compile
+[ ] Write unit tests
+
+CONTRACT ARCHITECTURE DECISION TREE
+-----------------------------------
+
+Need to decide:
+
+UI REQUIREMENTS:
+┌─ Does UI need cross-market position aggregation?
+│  ┌─ YES → Keep PositionAggregator.sol
+│  └─ NO → Query markets individually from UI
+│
+├─ Does UI need batch market creation?
+│  ┌─ YES → Keep LapGridFactory.sol  
+│  └─ NO → Deploy DeltaMarket directly
+│
+└─ Does UI need delayed claims (verification period)?
+   ┌─ YES → Keep EnhancedMarketState.sol
+   └─ NO → Direct claim() from DeltaMarket
+
+PRIORITY ORDER
+--------------
+
+1. Fix compilation issues ( unblock development )
+2. Implement minimalist contract set that matches UI
+3. Build frontend components
+4. Integrate UI with contracts
+5. Add back advanced features (batch creation, aggregation, etc.)
+
+NEXT STEPS FOR UI-FIRST APPROACH
+---------------------------------
+
+1. Create mock data layer for frontend
+2. Build complete UI flow with mock data
+3. Simplify contracts to expose exact UI needs
+4. Replace mocks with real contract calls
+5. Add advanced features incrementally

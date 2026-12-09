@@ -1,0 +1,15 @@
+[network]
+name = "simnet"
+deployment_fee_rate = 10
+
+[accounts.deployer]
+mnemonic = "test test test test test test test test test test test junk"
+derivation = "m/44'/5757'/0'/0/0"
+
+[accounts.wallet_1]
+mnemonic = "test test test test test test test test test test test junk"
+derivation = "m/44'/5757'/0'/0/1"
+
+[accounts.wallet_2]
+mnemonic = "test test test test test test test test test test test junk"
+derivation = "m/44'/5757'/0'/0/2"

@@ -1,0 +1,34 @@
+[project]
+name = "fomu1-stacks"
+description = "PRIXICE - F1 Prediction Markets on Stacks (Clarity)"
+authors = ["PRIXICE Team"]
+telemetry = false
+cache_dir = "./.cache"
+
+[contracts.sip010-trait]
+path = "contracts/sip010-trait.clar"
+epoch = "2.5"
+
+[contracts.usdc-token]
+path = "contracts/usdc-token.clar"
+epoch = "2.5"
+
+[contracts.lmsr-math]
+path = "contracts/lmsr-math.clar"
+epoch = "2.5"
+
+[contracts.lmsr]
+path = "contracts/lmsr.clar"
+epoch = "2.5"
+
+[contracts.delta-market]
+path = "contracts/delta-market.clar"
+epoch = "2.5"
+
+[contracts.lap-grid-factory]
+path = "contracts/lap-grid-factory.clar"
+epoch = "2.5"
+
+[contracts.oracle-adapter]
+path = "contracts/oracle-adapter.clar"
+epoch = "2.5"

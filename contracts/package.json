@@ -1,0 +1,26 @@
+{
+  "name": "fomu1-stacks",
+  "version": "1.0.0",
+  "description": "PRIXICE - F1 Prediction Markets on Stacks (Clarity)",
+  "type": "module",
+  "scripts": {
+    "test": "vitest run 2>&1 | cat",
+    "test:watch": "vitest",
+    "check": "clarinet check",
+    "console": "clarinet console",
+    "devnet:start": "clarinet devnet start",
+    "devnet:stop": "clarinet devnet stop",
+    "deploy:testnet": "clarinet deployments generate --testnet --medium-cost && clarinet deployments apply --testnet",
+    "deploy:mainnet": "clarinet deployments generate --mainnet --medium-cost && clarinet deployments apply --mainnet"
+  },
+  "keywords": [],
+  "author": "PRIXICE Team",
+  "license": "ISC",
+  "devDependencies": {
+    "@stacks/clarinet-sdk": "^3.24.1",
+    "@stacks/transactions": "^7.6.0",
+    "@types/node": "^20.0.0",
+    "vitest": "^1.0.0",
+    "vitest-environment-clarinet": "^3.0.2"
+  }
+}

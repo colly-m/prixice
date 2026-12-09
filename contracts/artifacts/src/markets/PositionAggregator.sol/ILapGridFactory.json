@@ -1,0 +1,67 @@
+{
+  "_format": "hh3-artifact-1",
+  "contractName": "ILapGridFactory",
+  "sourceName": "src/markets/PositionAggregator.sol",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "raceId",
+          "type": "string"
+        }
+      ],
+      "name": "getRaceInfo",
+      "outputs": [
+        {
+          "internalType": "string",
+          "name": "raceId2",
+          "type": "string"
+        },
+        {
+          "internalType": "uint256",
+          "name": "totalLaps",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256[]",
+          "name": "marketIndices",
+          "type": "uint256[]"
+        },
+        {
+          "internalType": "bool",
+          "name": "finalized",
+          "type": "bool"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "marketIndex",
+          "type": "uint256"
+        }
+      ],
+      "name": "marketIndexToAddress",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "bytecode": "0x",
+  "deployedBytecode": "0x",
+  "linkReferences": {},
+  "deployedLinkReferences": {},
+  "immutableReferences": {},
+  "inputSourceName": "project/src/markets/PositionAggregator.sol",
+  "buildInfoId": "solc-0_8_24-669359839734113218fae4382ccb99601d7155a4"
+}

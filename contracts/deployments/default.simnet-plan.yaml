@@ -1,0 +1,83 @@
+id: 0
+name: Simulated deployment, used as a default for `clarinet console`, `clarinet test` and `clarinet check`
+network: simnet
+genesis:
+  wallets:
+  - name: deployer
+    address: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+    balance: '0'
+    sbtc-balance: '1000000000'
+  - name: wallet_1
+    address: ST119ZRVPZ7HJZPF0R5FGKXC00AWMPPJ3Z7MFMYP3
+    balance: '0'
+    sbtc-balance: '1000000000'
+  - name: wallet_2
+    address: ST11XD36C19FCVQRG80T58RXKV4GWF9SMN24RXTA6
+    balance: '0'
+    sbtc-balance: '1000000000'
+  contracts:
+  - genesis
+  - lockup
+  - bns
+  - cost-voting
+  - costs
+  - pox
+  - costs-2
+  - pox-2
+  - costs-3
+  - pox-3
+  - pox-4
+  - signers
+  - signers-voting
+  - costs-4
+  - pox-5
+plan:
+  batches:
+  - id: 0
+    transactions:
+    - transaction-type: emulated-contract-publish
+      contract-name: delta-market
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/delta-market.clar
+      clarity-version: 2
+    - transaction-type: emulated-contract-publish
+      contract-name: first-lap-factory
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/first-lap-factory.clar
+      clarity-version: 2
+    - transaction-type: emulated-contract-publish
+      contract-name: oracle-adapter
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/oracle-adapter.clar
+      clarity-version: 2
+    - transaction-type: emulated-contract-publish
+      contract-name: usdc-token
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/usdc-token.clar
+      clarity-version: 2
+    - transaction-type: emulated-contract-publish
+      contract-name: first-lap-market
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/first-lap-market.clar
+      clarity-version: 2
+    - transaction-type: emulated-contract-publish
+      contract-name: lmsr
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/lmsr.clar
+      clarity-version: 2
+    - transaction-type: emulated-contract-publish
+      contract-name: lap-grid-factory
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/lap-grid-factory.clar
+      clarity-version: 2
+    - transaction-type: emulated-contract-publish
+      contract-name: lmsr-math
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/lmsr-math.clar
+      clarity-version: 2
+    - transaction-type: emulated-contract-publish
+      contract-name: sip010-trait
+      emulated-sender: ST3N7D4F8TDBNPAN7W6CJ5RGF5DAW5MGHNEGTCR6R
+      path: contracts/sip010-trait.clar
+      clarity-version: 2
+    epoch: '2.5'
