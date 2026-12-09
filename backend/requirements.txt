@@ -1,0 +1,8 @@
+fastapi>=0.110.0
+uvicorn>=0.29.0
+httpx>=0.26.0
+pandas>=2.2.0
+numpy>=1.26.0
+openai>=1.30.0
+fastf1>=3.8.0
+stacks-sdk>=2.1.0
